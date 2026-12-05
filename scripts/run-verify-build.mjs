@@ -146,6 +146,7 @@ const GATES = [
   'verify:session-mounts',
   'verify:handoff-stdin',
   'verify:status-fields',
+  'verify:terminal-title',
   'verify:plugin-field-order',
   'verify:plugin-field-picker',
   'verify:mention-providers',

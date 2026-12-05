@@ -4,6 +4,23 @@
  * up to the next flag; none of them are prompt text (issue #882). An app-level
  * `--` ends flag parsing; all following tokens are literal prompt text.
  */
+/**
+ * Options whose next token is a value, never prompt text. Beside this app's own
+ * selectors and the Web startup flags, the list carries the headless bundle's
+ * app flags: a launch that reaches this app through `dsh --profile dsh-tui`
+ * can carry them (a yolo alias written as `--permission-mode
+ * danger-full-access`), and nobody wrote their value as a prompt.
+ */
+const VALUE_FLAGS = new Set([
+  '--resume',
+  '--host',
+  '--port',
+  '--permission-mode',
+  '--approval-policy',
+  '--session-id',
+  '--add-dir',
+])
+
 export function initialPromptFromCmdlineArgs(args: readonly string[] | undefined): string {
   if (args === undefined) return ''
   const promptArgs: string[] = []
@@ -13,15 +30,15 @@ export function initialPromptFromCmdlineArgs(args: readonly string[] | undefined
       promptArgs.push(...args.slice(i + 1))
       break
     }
-    if (arg === '--resume' || arg === '--host' || arg === '--port') {
-      if (args[i + 1] !== undefined && !args[i + 1]!.startsWith('-')) i += 1
+    const option = arg.includes('=') ? arg.slice(0, arg.indexOf('=')) : arg
+    if (VALUE_FLAGS.has(option)) {
+      if (!arg.includes('=') && args[i + 1] !== undefined && !args[i + 1]!.startsWith('-')) i += 1
       continue
     }
     if (arg === '--trusted-host') {
       while (args[i + 1] !== undefined && !args[i + 1]!.startsWith('-')) i += 1
       continue
     }
-    if (arg.startsWith('--resume=')) continue
     if (arg.startsWith('-')) continue
     promptArgs.push(arg)
   }

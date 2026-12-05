@@ -291,6 +291,7 @@
     "verify:activity-store": "node --import tsx/esm scripts/verify-activity-store.ts",
     "verify:activity-store-render": "node --import tsx/esm scripts/verify-activity-store-render.tsx",
     "verify:status-fields": "node --import tsx/esm scripts/verify-status-fields.tsx",
+    "verify:terminal-title": "node --import tsx/esm scripts/verify-terminal-title.ts",
     "verify:plugin-field-order": "node --import tsx/esm scripts/verify-plugin-field-order.ts",
     "verify:plugin-field-picker": "node --import tsx/esm scripts/verify-plugin-field-picker.tsx",
     "verify:mention-providers": "node --import tsx/esm scripts/verify-mention-providers.tsx",
