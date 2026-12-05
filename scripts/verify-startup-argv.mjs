@@ -332,6 +332,11 @@ try {
     { name: 'long continue before separator', argv: ['--continue', '--', '--resume=literal'], session: 'remembered-session', prompt: '--resume=literal' },
     { name: 'ordinary resume', argv: ['--resume=real-session'], session: 'real-session', prompt: '' },
     { name: 'Web startup flags', argv: ['--host', '127.0.0.1', '--port', '3099', '--trusted-host', 'a:1', 'b:2'], prompt: '' },
+    // The headless bundle owns these flags; a `dsh --profile dsh-tui` launch that
+    // carries one must not turn the value into the opening prompt (the yolo alias).
+    { name: 'headless permission flags', argv: ['--permission-mode', 'danger-full-access'], prompt: '' },
+    { name: 'headless permission flags, inline value', argv: ['--permission-mode=danger-full-access', '--approval-policy', 'never'], prompt: '' },
+    { name: 'headless flags before a prompt', argv: ['--permission-mode', 'danger-full-access', 'fix the tests'], prompt: 'fix the tests' },
     { name: 'separator only', argv: ['--'], prompt: '' },
     { name: 'explicit workspace before separator', argv: [workspace, '--', '--resume=literal', '.'], workspace, prompt: '--resume=literal .', binOnly: true },
     // Host-prefix cases need only the current service shape; both shapes are
